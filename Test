@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Games</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral:   #FF4D6D;
+      --yellow:  #FFD166;
+      --blue:    #06B6D4;
+      --green:   #06D6A0;
+      --dark:    #1A1A2E;
+      --white:   #FFFFFF;
+      --shadow:  6px 6px 0px var(--dark);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--yellow);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--dark);
+      padding: 2rem 2rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255,77,109,.25) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 50%, rgba(6,182,212,.2) 0%, transparent 60%);
+    }
+
+    .header-inner { position: relative; z-index: 1; }
+
+    .site-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .site-title span { color: var(--coral); }
+
+    .tagline {
+      margin-top: .5rem;
+      font-size: clamp(.9rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,.6);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .wave {
+      display: block;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: .75rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      transition: background .15s, color .15s;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--coral);
+      color: var(--white);
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .section-label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 3px;
+      background: var(--dark);
+      border-radius: 2px;
+      opacity: .15;
+    }
+
+    /* ── GAME GRID ── */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .game-card {
+      background: var(--white);
+      border: 3px solid var(--dark);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .15s, box-shadow .15s;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .game-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--dark);
+    }
+
+    .game-card:active {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0px var(--dark);
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-thumb-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+
+    .card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .platform-badge {
+      font-size: .7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      border: 2px solid var(--dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-steam   { background: #c7d5e0; }
+    .badge-itch    { background: #fa5c5c; color: var(--white); }
+    .badge-web     { background: var(--green); }
+    .badge-android { background: #a4f0a4; }
+    .badge-ios     { background: #d0c0f0; }
+
+    .card-desc {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: #444;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: .4rem;
+    }
+
+    .genre-tag {
+      font-size: .75rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .play-btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: .95rem;
+      background: var(--coral);
+      color: var(--white);
+      border: 2px solid var(--dark);
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--dark);
+      transition: transform .1s, box-shadow .1s;
+      text-decoration: none;
+    }
+
+    .play-btn:hover {
+      transform: translate(-1px,-1px);
+      box-shadow: 4px 4px 0 var(--dark);
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      margin-top: 4rem;
+      background: var(--dark);
+      color: var(--white);
+      border: 3px solid var(--dark);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 2.2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .about-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 3px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      flex-shrink: 0;
+    }
+
+    .about-text h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--yellow);
+    }
+
+    .about-text p {
+      margin-top: .4rem;
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      font-family: 'Fredoka One', cursive;
+      font-size: .9rem;
+      padding: .35rem 1rem;
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.4);
+      color: var(--white);
+      text-decoration: none;
+      transition: border-color .15s, background .15s;
+    }
+
+    .social-link:hover { border-color: var(--yellow); background: rgba(255,209,102,.1); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .8rem;
+      color: rgba(0,0,0,.4);
+    }
+
+    @media (max-width: 500px) {
+      .about-strip { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1 class="site-title">My<span>Games</span></h1>
+    <p class="tagline">Indie developer · Made with love & caffeine</p>
+  </div>
+  <!-- wavy divider -->
+  <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#FFD166"/>
+  </svg>
+</header>
+
+<nav>
+  <a href="#" class="active">All Games</a>
+  <a href="#">Steam</a>
+  <a href="#">itch.io</a>
+  <a href="#">Mobile</a>
+</nav>
+
+<main>
+  <p class="section-label">🎮 All Games</p>
+
+  <div class="game-grid">
+
+    <!-- GAME 1 -->
+    <div class="game-card">
+      <div class="card-thumb-placeholder" style="background:#ffecd2;">🏰</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Castle Crawler</span>
+          <span class="platform-badge badge-steam">Steam</span>
+        </div>
+        <p class="card-desc">Descend through a hand-crafted dungeon full of traps, puzzles, and a dragon who really doesn't like you.</p>
+        <div class="card-footer">
+          <span class="genre-tag">Roguelite</span>
+          <a href="#" class="play-btn">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 2 -->
+    <div class="game-card">
+      <div class="card-thumb-placeholder" style="background:#d0f0ff;">🚀</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Void Runner</span>
+          <span class="platform-badge badge-itch">itch.io</span>
+        </div>
+        <p class="card-desc">Pilot your ship through asteroid fields in this fast-paced score-chaser. How long can you survive?</p>
+        <div class="card-footer">
+          <span class="genre-tag">Arcade</span>
+          <a href="#" class="play-btn">Play →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 3 -->
+    <div class="game-card">
+      <div class="card-thumb-placeholder" style="background:#e8ffe8;">🌿</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Garden Witch</span>
+          <span class="platform-badge badge-itch">itch.io</span>
+        </div>
+        <p class="card-desc">A cozy brewing sim where you grow magical herbs, craft potions, and help your woodland neighbors.</p>
+        <div class="card-footer">
+          <span class="genre-tag">Cozy / Sim</span>
+          <a href="#" class="play-btn">Play →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 4 -->
+    <div class="game-card">
+      <div class="card-thumb-placeholder" style="background:#f0e0ff;">🧩</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Hexlink</span>
+          <span class="platform-badge badge-android">Android</span>
+        </div>
+        <p class="card-desc">Connect matching hex tiles before the board fills up. Simple rules, fiendish puzzles, one more level syndrome guaranteed.</p>
+        <div class="card-footer">
+          <span class="genre-tag">Puzzle</span>
+          <a href="#" class="play-btn">Get →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD YOUR GAME card -->
+    <div style="
+      border: 3px dashed rgba(26,26,46,.25);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      padding: 2rem;
+      min-height: 220px;
+      cursor: pointer;
+      transition: border-color .15s;
+    " onclick="alert('Edit the HTML to add your games here!')">
+      <span style="font-size:2.5rem;">➕</span>
+      <span style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:rgba(26,26,46,.4);">Add a game</span>
+    </div>
+
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-strip">
+    <div class="about-avatar">👾</div>
+    <div class="about-text">
+      <h2>Hey, I'm [Your Name]</h2>
+      <p>I'm an indie game developer who loves making small, polished games in my spare time. Every game here was built solo from scratch — code, art, sound, and all.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">🐦 Twitter</a>
+        <a href="#" class="social-link">💬 Discord</a>
+        <a href="#" class="social-link">🎮 itch.io</a>
+        <a href="#" class="social-link">📧 Email</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 [Your Name] · Made with HTML, CSS &amp; way too much tea
+</footer>
+
+</body>
+</html>
